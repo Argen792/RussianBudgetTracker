@@ -1,0 +1,52 @@
+Prompt for AI: Modification of the Hostel Management System
+Task: Modify the existing "Hostel System" web application to improve its user interface and change key business logic based on user feedback.
+
+Here is a list of the required changes:
+
+1. Improving the Guest Check-in Process
+Problem: Currently, to check a guest into a vacant room, the user has to click the general "Edit" button, which is inconvenient and illogical.
+
+Solution:
+
+Add a "Check-in" Button: On the cards for vacant rooms, replace the "Edit" button with a dedicated "Check-in" button.
+
+Create a Simplified Form: When the "Check-in" button is clicked, a modal window should appear with a streamlined form containing only the fields necessary for check-in:
+
+Number of beds to be occupied.
+
+Check-in date.
+
+Number of days booked.
+
+A "Paid" checkbox.
+
+Keep the "Edit" Button: For rooms that are already occupied, keep the "Edit" button or rename it to "Manage" to allow for editing the details of the current booking.
+
+2. Visual Differentiation of Room Types
+Problem: The cards for "Suite" and "Simple" rooms look identical, which makes it difficult to distinguish them at a glance.
+
+Solution:
+
+Introduce Color Coding: Add a different background color or accent color to the room cards depending on their type.
+
+Example: "Suite" cards could have a gold/yellow tint, while "Simple" cards could have a neutral gray or light blue. This will make the interface more intuitive.
+
+3. Detailing the Quick-Stats Panel
+Problem: The statistics sidebar lacks information about the total number of available beds.
+
+Solution:
+
+Add a New Metric: In the "QUICK STATS" block, add a new item: "Total available beds".
+
+Configure the Calculation Logic: This metric should be calculated as (the sum of 'beds_total' for all rooms) - (the sum of 'beds_taken' for all rooms).
+
+4. Changing the Room Numbering Logic
+Problem: The system does not allow creating a "Simple" room with number 1 if a "Suite" room with number 1 already exists. The numbers should be unique only within their own category.
+
+Solution:
+
+Modify Field Uniqueness: Modify the Room model in Django. The unique constraint should not be on the room number alone, but on the combination of "room number + room type".
+
+Example: After the change, "Room #1 (Suite)" and "Room #1 (Simple)" will be able to coexist in the system.
+
+Technical Implementation: This will require changing the unique constraint in the Django model (from unique=True on the number field to unique_together or a UniqueConstraint for the number and room_type fields). New database migrations will need to be created.

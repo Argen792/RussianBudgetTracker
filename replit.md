@@ -128,6 +128,13 @@ The application uses a simple but effective schema with two main entities:
 ```
 Changelog:
 - July 03, 2025. Initial setup
+- July 03, 2025. Major UI/UX improvements based on user feedback:
+  * Added visual differentiation between room types (Люкс = gold gradient, Простая = blue gradient)
+  * Implemented simplified check-in process with dedicated "Заселить" button for vacant rooms
+  * Added "Total Available Beds" metric to sidebar statistics
+  * Modified database schema to allow same room numbers for different types (unique constraint on number+type combination)
+  * Renamed "Edit" button to "Управлять" for occupied rooms
+  * Created separate CheckInModal with streamlined form for guest check-ins
 ```
 
 ## User Preferences

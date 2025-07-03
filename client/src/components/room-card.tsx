@@ -1,4 +1,4 @@
-import { Edit2, Trash2 } from "lucide-react";
+import { Edit2, Trash2, UserPlus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,9 +8,10 @@ interface RoomCardProps {
   room: Room;
   onEdit: (room: Room) => void;
   onDelete: (roomId: number) => void;
+  onCheckIn: (room: Room) => void;
 }
 
-export default function RoomCard({ room, onEdit, onDelete }: RoomCardProps) {
+export default function RoomCard({ room, onEdit, onDelete, onCheckIn }: RoomCardProps) {
   const getStatusInfo = () => {
     if (room.beds_taken === 0) {
       return { label: "Свободен", color: "bg-green-500" };
@@ -56,8 +57,18 @@ export default function RoomCard({ room, onEdit, onDelete }: RoomCardProps) {
 
   const statusInfo = getStatusInfo();
 
+  const getRoomTypeStyles = () => {
+    if (room.room_type === "Люкс") {
+      return "bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200";
+    } else {
+      return "bg-gradient-to-br from-blue-50 to-slate-50 border-blue-200";
+    }
+  };
+
+  const isRoomFree = room.beds_taken === 0;
+
   return (
-    <Card className="hover:shadow-lg transition-shadow">
+    <Card className={`hover:shadow-lg transition-shadow ${getRoomTypeStyles()}`}>
       <CardContent className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div>
@@ -103,14 +114,25 @@ export default function RoomCard({ room, onEdit, onDelete }: RoomCardProps) {
         </div>
 
         <div className="mt-4 flex space-x-2">
-          <Button
-            onClick={() => onEdit(room)}
-            className="flex-1 bg-primary text-white hover:bg-blue-600"
-            size="sm"
-          >
-            <Edit2 className="w-4 h-4 mr-1" />
-            Изменить
-          </Button>
+          {isRoomFree ? (
+            <Button
+              onClick={() => onCheckIn(room)}
+              className="flex-1 bg-green-600 text-white hover:bg-green-700"
+              size="sm"
+            >
+              <UserPlus className="w-4 h-4 mr-1" />
+              Заселить
+            </Button>
+          ) : (
+            <Button
+              onClick={() => onEdit(room)}
+              className="flex-1 bg-primary text-white hover:bg-blue-600"
+              size="sm"
+            >
+              <Edit2 className="w-4 h-4 mr-1" />
+              Управлять
+            </Button>
+          )}
           <Button
             onClick={() => onDelete(room.id)}
             variant="ghost"

@@ -71,9 +71,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const roomData = insertRoomSchema.parse(req.body);
       
-      const existingRoom = await storage.getRoomByNumber(roomData.number);
+      const existingRoom = await storage.getRoomByNumberAndType(roomData.number, roomData.room_type);
       if (existingRoom) {
-        return res.status(400).json({ message: "Номер с таким номером уже существует" });
+        return res.status(400).json({ message: "Номер с таким номером и типом уже существует" });
       }
       
       const room = await storage.createRoom(roomData);

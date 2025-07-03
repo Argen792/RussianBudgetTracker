@@ -51,6 +51,12 @@ export default function Sidebar({ onAddRoom, onFilterChange }: SidebarProps) {
                 {stats?.occupancyRate || 0}%
               </span>
             </div>
+            <div className="flex justify-between items-center p-2 rounded-lg bg-purple-50">
+              <span className="text-sm text-slate-600">Свободных мест</span>
+              <span className="font-semibold text-purple-600">
+                {stats?.totalAvailableBeds || 0}
+              </span>
+            </div>
           </div>
         </div>
 

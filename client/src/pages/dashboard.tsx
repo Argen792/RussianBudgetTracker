@@ -8,13 +8,16 @@ import Header from "@/components/header";
 import Sidebar from "@/components/sidebar";
 import RoomCard from "@/components/room-card";
 import RoomModal from "@/components/room-modal";
+import CheckInModal from "@/components/check-in-modal";
 import { apiRequest } from "@/lib/queryClient";
 import type { Room, InsertRoom } from "@shared/schema";
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("rooms");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCheckInModalOpen, setIsCheckInModalOpen] = useState(false);
   const [editingRoom, setEditingRoom] = useState<Room | null>(null);
+  const [checkInRoom, setCheckInRoom] = useState<Room | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [filters, setFilters] = useState({ roomType: "", status: "" });
   const [currentPage, setCurrentPage] = useState(1);
@@ -129,6 +132,11 @@ export default function Dashboard() {
     setIsModalOpen(true);
   };
 
+  const handleCheckInRoom = (room: Room) => {
+    setCheckInRoom(room);
+    setIsCheckInModalOpen(true);
+  };
+
   const handleDeleteRoom = (roomId: number) => {
     if (window.confirm("Вы уверены, что хотите удалить этот номер?")) {
       deleteRoomMutation.mutate(roomId);
@@ -140,6 +148,20 @@ export default function Dashboard() {
       updateRoomMutation.mutate({ id: editingRoom.id, room: roomData });
     } else {
       createRoomMutation.mutate(roomData);
+    }
+  };
+
+  const handleCheckInSubmit = (checkInData: any) => {
+    if (checkInRoom) {
+      const updateData = {
+        ...checkInRoom,
+        beds_taken: checkInData.beds_taken,
+        check_in_date: checkInData.check_in_date,
+        days_booked: checkInData.days_booked,
+        is_paid: checkInData.is_paid,
+        check_in_time: new Date().toTimeString().slice(0, 5), // Current time
+      };
+      updateRoomMutation.mutate({ id: checkInRoom.id, room: updateData });
     }
   };
 
@@ -219,6 +241,7 @@ export default function Dashboard() {
                     room={room}
                     onEdit={handleEditRoom}
                     onDelete={handleDeleteRoom}
+                    onCheckIn={handleCheckInRoom}
                   />
                 ))}
               </div>
@@ -287,6 +310,13 @@ export default function Dashboard() {
         onClose={() => setIsModalOpen(false)}
         onSubmit={handleSubmitRoom}
         editingRoom={editingRoom}
+      />
+
+      <CheckInModal
+        isOpen={isCheckInModalOpen}
+        onClose={() => setIsCheckInModalOpen(false)}
+        onSubmit={handleCheckInSubmit}
+        room={checkInRoom}
       />
     </div>
   );

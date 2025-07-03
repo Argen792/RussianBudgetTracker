@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, date, time } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, date, time, unique } from "drizzle-orm/pg-core";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -10,7 +10,7 @@ export const users = pgTable("users", {
 
 export const rooms = pgTable("rooms", {
   id: serial("id").primaryKey(),
-  number: text("number").notNull().unique(),
+  number: text("number").notNull(),
   room_type: text("room_type").notNull(), // 'Люкс' or 'Простая'
   beds_total: integer("beds_total").notNull(),
   beds_taken: integer("beds_taken").notNull().default(0),
@@ -18,6 +18,10 @@ export const rooms = pgTable("rooms", {
   check_in_date: date("check_in_date"),
   check_in_time: time("check_in_time"),
   days_booked: integer("days_booked").default(0),
+}, (table) => {
+  return {
+    uniqueNumberType: unique("unique_number_type").on(table.number, table.room_type),
+  };
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({

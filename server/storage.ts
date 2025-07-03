@@ -1,6 +1,6 @@
 import { rooms, users, type User, type InsertUser, type Room, type InsertRoom, type UpdateRoom } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
   // User methods
@@ -12,6 +12,7 @@ export interface IStorage {
   getAllRooms(): Promise<Room[]>;
   getRoom(id: number): Promise<Room | undefined>;
   getRoomByNumber(number: string): Promise<Room | undefined>;
+  getRoomByNumberAndType(number: string, roomType: string): Promise<Room | undefined>;
   createRoom(room: InsertRoom): Promise<Room>;
   updateRoom(id: number, room: UpdateRoom): Promise<Room | undefined>;
   deleteRoom(id: number): Promise<boolean>;
@@ -23,6 +24,7 @@ export interface IStorage {
     occupiedRooms: number;
     partiallyOccupiedRooms: number;
     occupancyRate: number;
+    totalAvailableBeds: number;
   }>;
 }
 
@@ -59,6 +61,13 @@ export class DatabaseStorage implements IStorage {
     return room || undefined;
   }
 
+  async getRoomByNumberAndType(number: string, roomType: string): Promise<Room | undefined> {
+    const [room] = await db.select().from(rooms).where(
+      and(eq(rooms.number, number), eq(rooms.room_type, roomType))
+    );
+    return room || undefined;
+  }
+
   async createRoom(room: InsertRoom): Promise<Room> {
     const [newRoom] = await db
       .insert(rooms)
@@ -78,7 +87,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteRoom(id: number): Promise<boolean> {
     const result = await db.delete(rooms).where(eq(rooms.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   async getRoomStats(): Promise<{
@@ -87,6 +96,7 @@ export class DatabaseStorage implements IStorage {
     occupiedRooms: number;
     partiallyOccupiedRooms: number;
     occupancyRate: number;
+    totalAvailableBeds: number;
   }> {
     const allRooms = await this.getAllRooms();
     const totalRooms = allRooms.length;
@@ -96,6 +106,7 @@ export class DatabaseStorage implements IStorage {
     
     const totalBeds = allRooms.reduce((sum, room) => sum + room.beds_total, 0);
     const takenBeds = allRooms.reduce((sum, room) => sum + room.beds_taken, 0);
+    const totalAvailableBeds = totalBeds - takenBeds;
     const occupancyRate = totalBeds > 0 ? Math.round((takenBeds / totalBeds) * 100) : 0;
 
     return {
@@ -104,6 +115,7 @@ export class DatabaseStorage implements IStorage {
       occupiedRooms: occupiedRooms + partiallyOccupiedRooms,
       partiallyOccupiedRooms,
       occupancyRate,
+      totalAvailableBeds,
     };
   }
 }
