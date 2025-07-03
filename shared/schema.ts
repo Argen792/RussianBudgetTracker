@@ -1,0 +1,38 @@
+import { pgTable, text, serial, integer, boolean, date, time } from "drizzle-orm/pg-core";
+import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+});
+
+export const rooms = pgTable("rooms", {
+  id: serial("id").primaryKey(),
+  number: text("number").notNull().unique(),
+  room_type: text("room_type").notNull(), // 'Люкс' or 'Простая'
+  beds_total: integer("beds_total").notNull(),
+  beds_taken: integer("beds_taken").notNull().default(0),
+  is_paid: boolean("is_paid").default(false),
+  check_in_date: date("check_in_date"),
+  check_in_time: time("check_in_time"),
+  days_booked: integer("days_booked").default(0),
+});
+
+export const insertUserSchema = createInsertSchema(users).pick({
+  username: true,
+  password: true,
+});
+
+export const insertRoomSchema = createInsertSchema(rooms).omit({
+  id: true,
+});
+
+export const updateRoomSchema = insertRoomSchema.partial();
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;
+export type Room = typeof rooms.$inferSelect;
+export type InsertRoom = z.infer<typeof insertRoomSchema>;
+export type UpdateRoom = z.infer<typeof updateRoomSchema>;
