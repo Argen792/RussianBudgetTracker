@@ -17,6 +17,7 @@ import { z } from "zod";
 const checkInFormSchema = z.object({
   beds_taken: z.number().min(1, "Необходимо заселить хотя бы одну кровать"),
   check_in_date: z.string().min(1, "Выберите дату заезда"),
+  check_in_time: z.string().optional(),
   days_booked: z.number().min(1, "Минимум 1 день бронирования"),
   is_paid: z.boolean(),
 });
@@ -43,6 +44,7 @@ export default function CheckInModal({
     defaultValues: {
       beds_taken: 1,
       check_in_date: new Date().toISOString().split('T')[0],
+      check_in_time: new Date().toTimeString().slice(0, 5),
       days_booked: 1,
       is_paid: false,
     },
@@ -53,6 +55,7 @@ export default function CheckInModal({
       form.reset({
         beds_taken: 1,
         check_in_date: new Date().toISOString().split('T')[0],
+        check_in_time: new Date().toTimeString().slice(0, 5),
         days_booked: 1,
         is_paid: false,
       });
@@ -111,6 +114,20 @@ export default function CheckInModal({
             {form.formState.errors.check_in_date && (
               <p className="text-sm text-red-600 mt-1">
                 {form.formState.errors.check_in_date.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <Label htmlFor="check_in_time">Время заезда</Label>
+            <Input
+              id="check_in_time"
+              type="time"
+              {...form.register("check_in_time")}
+            />
+            {form.formState.errors.check_in_time && (
+              <p className="text-sm text-red-600 mt-1">
+                {form.formState.errors.check_in_time.message}
               </p>
             )}
           </div>

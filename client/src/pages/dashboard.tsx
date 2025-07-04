@@ -20,6 +20,7 @@ export default function Dashboard() {
   const [checkInRoom, setCheckInRoom] = useState<Room | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [filters, setFilters] = useState({ roomType: "", status: "" });
+  const [showCheckoutToday, setShowCheckoutToday] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const roomsPerPage = 8;
 
@@ -95,6 +96,14 @@ export default function Dashboard() {
     },
   });
 
+  const isCheckoutToday = (room: Room) => {
+    if (!room.check_in_date || !room.days_booked || room.beds_taken === 0) return false;
+    const checkInDate = new Date(room.check_in_date);
+    const checkOutDate = new Date(checkInDate.getTime() + room.days_booked * 24 * 60 * 60 * 1000);
+    const today = new Date();
+    return checkOutDate.toDateString() === today.toDateString();
+  };
+
   const filteredRooms = useMemo(() => {
     return rooms.filter((room) => {
       const matchesSearch = room.number
@@ -113,10 +122,12 @@ export default function Dashboard() {
             return true;
         }
       })();
+      
+      const matchesCheckoutToday = !showCheckoutToday || isCheckoutToday(room);
 
-      return matchesSearch && matchesRoomType && matchesStatus;
+      return matchesSearch && matchesRoomType && matchesStatus && matchesCheckoutToday;
     });
-  }, [rooms, searchTerm, filters]);
+  }, [rooms, searchTerm, filters, showCheckoutToday]);
 
   const totalPages = Math.ceil(filteredRooms.length / roomsPerPage);
   const startIndex = (currentPage - 1) * roomsPerPage;
@@ -151,15 +162,21 @@ export default function Dashboard() {
     }
   };
 
+  const handleCheckoutToday = () => {
+    setShowCheckoutToday(!showCheckoutToday);
+    setFilters({ roomType: "", status: "" }); // Clear other filters
+    setSearchTerm(""); // Clear search
+  };
+
   const handleCheckInSubmit = (checkInData: any) => {
     if (checkInRoom) {
       const updateData = {
         ...checkInRoom,
         beds_taken: checkInData.beds_taken,
         check_in_date: checkInData.check_in_date,
+        check_in_time: checkInData.check_in_time || new Date().toTimeString().slice(0, 5),
         days_booked: checkInData.days_booked,
         is_paid: checkInData.is_paid,
-        check_in_time: new Date().toTimeString().slice(0, 5), // Current time
       };
       updateRoomMutation.mutate({ id: checkInRoom.id, room: updateData });
     }
@@ -187,17 +204,24 @@ export default function Dashboard() {
     <div className="min-h-screen bg-slate-50">
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
       <div className="flex flex-col lg:flex-row">
-        <Sidebar onAddRoom={handleAddRoom} onFilterChange={setFilters} />
+        <Sidebar 
+          onAddRoom={handleAddRoom} 
+          onFilterChange={setFilters}
+          onCheckoutToday={handleCheckoutToday}
+        />
         <main className="flex-1 p-3 lg:p-6">
           <div className="space-y-4 lg:space-y-6">
             {/* Header with Search and Actions */}
             <div className="flex flex-col space-y-3 lg:flex-row lg:items-center lg:justify-between lg:space-y-0">
               <div>
                 <h2 className="text-xl lg:text-2xl font-bold text-slate-900">
-                  Управление номерами
+                  {showCheckoutToday ? "Выселения сегодня" : "Управление номерами"}
                 </h2>
                 <p className="text-slate-600 mt-1 text-sm lg:text-base">
-                  Просмотр и управление всеми номерами хостела
+                  {showCheckoutToday 
+                    ? "Комнаты с выселением сегодня" 
+                    : "Просмотр и управление всеми номерами хостела"
+                  }
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-3">
@@ -211,10 +235,20 @@ export default function Dashboard() {
                     className="pl-10 pr-4 w-full sm:w-auto"
                   />
                 </div>
-                <Button onClick={handleAddRoom} className="bg-primary hover:bg-blue-600 w-full sm:w-auto">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Добавить номер
-                </Button>
+                {showCheckoutToday ? (
+                  <Button 
+                    onClick={() => setShowCheckoutToday(false)} 
+                    variant="outline"
+                    className="w-full sm:w-auto"
+                  >
+                    Показать все номера
+                  </Button>
+                ) : (
+                  <Button onClick={handleAddRoom} className="bg-primary hover:bg-blue-600 w-full sm:w-auto">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Добавить номер
+                  </Button>
+                )}
               </div>
             </div>
 

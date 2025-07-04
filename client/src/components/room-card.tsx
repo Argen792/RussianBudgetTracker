@@ -55,6 +55,10 @@ export default function RoomCard({ room, onEdit, onDelete, onCheckIn }: RoomCard
     return checkOut.toLocaleDateString("ru-RU");
   };
 
+  const getCheckOutTime = () => {
+    return room.check_in_time || "";
+  };
+
   const statusInfo = getStatusInfo();
 
   const getRoomTypeStyles = () => {
@@ -107,7 +111,7 @@ export default function RoomCard({ room, onEdit, onDelete, onCheckIn }: RoomCard
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs lg:text-sm text-slate-600">Выезд:</span>
-                <span className="text-xs lg:text-sm">{getCheckOutDate()}</span>
+                <span className="text-xs lg:text-sm">{getCheckOutDate()} {getCheckOutTime()}</span>
               </div>
             </>
           )}

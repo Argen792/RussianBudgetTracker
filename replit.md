@@ -143,6 +143,12 @@ Changelog:
   * Improved spacing and padding for mobile screens
   * Modal dialogs optimized for mobile viewing
   * Added mobile-specific CSS optimizations
+- July 04, 2025. Added checkout functionality and time tracking:
+  * "Выселения сегодня" button works - filters rooms that checkout today
+  * Added check-in time field to capture guest arrival time
+  * Check-out time displays same as check-in time (guest leaves at same time)
+  * Added visual feedback when viewing checkout today filter
+  * Clear filter button to return to all rooms view
 ```
 
 ## User Preferences

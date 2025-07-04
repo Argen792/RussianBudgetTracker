@@ -4,9 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 interface SidebarProps {
   onAddRoom: () => void;
   onFilterChange: (filters: { roomType: string; status: string }) => void;
+  onCheckoutToday?: () => void;
 }
 
-export default function Sidebar({ onAddRoom, onFilterChange }: SidebarProps) {
+export default function Sidebar({ onAddRoom, onFilterChange, onCheckoutToday }: SidebarProps) {
   const { data: stats } = useQuery({
     queryKey: ["/api/stats"],
   });
@@ -73,7 +74,10 @@ export default function Sidebar({ onAddRoom, onFilterChange }: SidebarProps) {
               <Plus className="w-4 h-4 text-green-600" />
               <span className="text-sm text-slate-700">Добавить номер</span>
             </button>
-            <button className="w-full flex items-center space-x-2 p-2 text-left rounded-lg hover:bg-slate-50 transition-colors">
+            <button 
+              onClick={onCheckoutToday}
+              className="w-full flex items-center space-x-2 p-2 text-left rounded-lg hover:bg-slate-50 transition-colors"
+            >
               <Calendar className="w-4 h-4 text-blue-600" />
               <span className="text-sm text-slate-700">Выселения сегодня</span>
             </button>
