@@ -19,40 +19,40 @@ export default function Sidebar({ onAddRoom, onFilterChange }: SidebarProps) {
   };
 
   return (
-    <aside className="w-64 bg-white border-r border-slate-200 min-h-screen p-4">
-      <div className="space-y-6">
+    <aside className="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 lg:min-h-screen p-3 lg:p-4">
+      <div className="space-y-4 lg:space-y-6">
         {/* Quick Stats */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-slate-900 uppercase tracking-wide">
+          <h3 className="text-xs lg:text-sm font-medium text-slate-900 uppercase tracking-wide">
             Быстрая статистика
           </h3>
-          <div className="space-y-2">
+          <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 lg:space-y-2">
             <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50">
-              <span className="text-sm text-slate-600">Всего номеров</span>
+              <span className="text-xs lg:text-sm text-slate-600">Всего номеров</span>
               <span className="font-semibold text-slate-900">
                 {stats?.totalRooms || 0}
               </span>
             </div>
             <div className="flex justify-between items-center p-2 rounded-lg bg-green-50">
-              <span className="text-sm text-slate-600">Свободных</span>
+              <span className="text-xs lg:text-sm text-slate-600">Свободных</span>
               <span className="font-semibold text-green-600">
                 {stats?.freeRooms || 0}
               </span>
             </div>
             <div className="flex justify-between items-center p-2 rounded-lg bg-orange-50">
-              <span className="text-sm text-slate-600">Занятых</span>
+              <span className="text-xs lg:text-sm text-slate-600">Занятых</span>
               <span className="font-semibold text-orange-600">
                 {stats?.occupiedRooms || 0}
               </span>
             </div>
             <div className="flex justify-between items-center p-2 rounded-lg bg-blue-50">
-              <span className="text-sm text-slate-600">Загруженность</span>
+              <span className="text-xs lg:text-sm text-slate-600">Загруженность</span>
               <span className="font-semibold text-blue-600">
                 {stats?.occupancyRate || 0}%
               </span>
             </div>
-            <div className="flex justify-between items-center p-2 rounded-lg bg-purple-50">
-              <span className="text-sm text-slate-600">Свободных мест</span>
+            <div className="flex justify-between items-center p-2 rounded-lg bg-purple-50 col-span-2 lg:col-span-1">
+              <span className="text-xs lg:text-sm text-slate-600">Свободных мест</span>
               <span className="font-semibold text-purple-600">
                 {stats?.totalAvailableBeds || 0}
               </span>

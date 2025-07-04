@@ -75,12 +75,12 @@ export default function CheckInModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md mx-3 lg:mx-auto">
         <DialogHeader>
-          <DialogTitle>Заселение в номер {room.number}</DialogTitle>
+          <DialogTitle className="text-lg lg:text-xl">Заселение в номер {room.number}</DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-3 lg:space-y-4">
           <div>
             <Label htmlFor="beds_taken">Количество занимаемых мест</Label>
             <Input

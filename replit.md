@@ -135,6 +135,14 @@ Changelog:
   * Modified database schema to allow same room numbers for different types (unique constraint on number+type combination)
   * Renamed "Edit" button to "Управлять" for occupied rooms
   * Created separate CheckInModal with streamlined form for guest check-ins
+- July 04, 2025. Mobile optimization for phone usage:
+  * Responsive layout: sidebar stacks vertically on mobile, horizontal on desktop
+  * Touch-friendly buttons with minimum 44px touch targets
+  * Optimized text sizes (smaller on mobile, normal on desktop)
+  * Grid layouts adapted for mobile (1-2 columns on mobile, 3-4 on desktop)
+  * Improved spacing and padding for mobile screens
+  * Modal dialogs optimized for mobile viewing
+  * Added mobile-specific CSS optimizations
 ```
 
 ## User Preferences

@@ -38,6 +38,30 @@
   --chart-5: hsl(27, 87%, 67%);
 }
 
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Improve touch targets */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+  
+  /* Better scrolling for mobile */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Reduce spacing for mobile */
+  .space-y-6 > * + * {
+    margin-top: 1rem !important;
+  }
+}
+
 .dark {
   --background: hsl(240, 10%, 3.9%);
   --foreground: hsl(0, 0%, 98%);

@@ -186,32 +186,32 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-slate-50">
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row">
         <Sidebar onAddRoom={handleAddRoom} onFilterChange={setFilters} />
-        <main className="flex-1 p-6">
-          <div className="space-y-6">
+        <main className="flex-1 p-3 lg:p-6">
+          <div className="space-y-4 lg:space-y-6">
             {/* Header with Search and Actions */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+            <div className="flex flex-col space-y-3 lg:flex-row lg:items-center lg:justify-between lg:space-y-0">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-xl lg:text-2xl font-bold text-slate-900">
                   Управление номерами
                 </h2>
-                <p className="text-slate-600 mt-1">
+                <p className="text-slate-600 mt-1 text-sm lg:text-base">
                   Просмотр и управление всеми номерами хостела
                 </p>
               </div>
-              <div className="flex items-center space-x-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-3">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
                   <Input
                     type="text"
-                    placeholder="Поиск по номеру комнаты..."
+                    placeholder="Поиск по номеру..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 pr-4"
+                    className="pl-10 pr-4 w-full sm:w-auto"
                   />
                 </div>
-                <Button onClick={handleAddRoom} className="bg-primary hover:bg-blue-600">
+                <Button onClick={handleAddRoom} className="bg-primary hover:bg-blue-600 w-full sm:w-auto">
                   <Plus className="w-4 h-4 mr-2" />
                   Добавить номер
                 </Button>
@@ -220,9 +220,9 @@ export default function Dashboard() {
 
             {/* Room Cards Grid */}
             {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-6">
                 {[...Array(8)].map((_, i) => (
-                  <div key={i} className="bg-white rounded-xl p-6 animate-pulse">
+                  <div key={i} className="bg-white rounded-xl p-4 lg:p-6 animate-pulse">
                     <div className="h-4 bg-slate-200 rounded mb-2"></div>
                     <div className="h-3 bg-slate-200 rounded mb-4"></div>
                     <div className="space-y-2">
@@ -234,7 +234,7 @@ export default function Dashboard() {
                 ))}
               </div>
             ) : paginatedRooms.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-6">
                 {paginatedRooms.map((room) => (
                   <RoomCard
                     key={room.id}

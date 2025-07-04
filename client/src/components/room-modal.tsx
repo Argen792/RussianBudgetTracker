@@ -103,14 +103,14 @@ export default function RoomModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md mx-3 lg:mx-auto">
         <DialogHeader>
-          <DialogTitle>
+          <DialogTitle className="text-lg lg:text-xl">
             {editingRoom ? "Редактировать номер" : "Добавить номер"}
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-3 lg:space-y-4">
           <div>
             <Label htmlFor="number">Номер комнаты</Label>
             <Input
