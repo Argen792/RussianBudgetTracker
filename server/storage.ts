@@ -1,6 +1,6 @@
 import { rooms, users, type User, type InsertUser, type Room, type InsertRoom, type UpdateRoom } from "@shared/schema";
 import { db } from "./db";
-import { eq, and } from "drizzle-orm";
+import { eq, and, sql, count, sum } from "drizzle-orm";
 
 export interface IStorage {
   // User methods
@@ -98,22 +98,24 @@ export class DatabaseStorage implements IStorage {
     occupancyRate: number;
     totalAvailableBeds: number;
   }> {
-    const allRooms = await this.getAllRooms();
-    const totalRooms = allRooms.length;
-    const freeRooms = allRooms.filter(room => room.beds_taken === 0).length;
-    const occupiedRooms = allRooms.filter(room => room.beds_taken === room.beds_total).length;
-    const partiallyOccupiedRooms = allRooms.filter(room => room.beds_taken > 0 && room.beds_taken < room.beds_total).length;
-    
-    const totalBeds = allRooms.reduce((sum, room) => sum + room.beds_total, 0);
-    const takenBeds = allRooms.reduce((sum, room) => sum + room.beds_taken, 0);
-    const totalAvailableBeds = totalBeds - takenBeds;
-    const occupancyRate = totalBeds > 0 ? Math.round((takenBeds / totalBeds) * 100) : 0;
+    const stats = await db.select({
+      totalRooms: count(rooms.id),
+      freeRooms: sql<number>`SUM(CASE WHEN ${rooms.beds_taken} = 0 THEN 1 ELSE 0 END)`,
+      occupiedRooms: sql<number>`SUM(CASE WHEN ${rooms.beds_taken} > 0 THEN 1 ELSE 0 END)`,
+      partiallyOccupiedRooms: sql<number>`SUM(CASE WHEN ${rooms.beds_taken} > 0 AND ${rooms.beds_taken} < ${rooms.beds_total} THEN 1 ELSE 0 END)`,
+      totalBeds: sum(rooms.beds_total),
+      takenBeds: sum(rooms.beds_taken),
+    }).from(rooms);
+
+    const { totalRooms, freeRooms, occupiedRooms, partiallyOccupiedRooms, totalBeds, takenBeds } = stats[0];
+    const totalAvailableBeds = (totalBeds || 0) - (takenBeds || 0);
+    const occupancyRate = (totalBeds || 0) > 0 ? Math.round(((takenBeds || 0) / (totalBeds || 0)) * 100) : 0;
 
     return {
-      totalRooms,
-      freeRooms,
-      occupiedRooms: occupiedRooms + partiallyOccupiedRooms,
-      partiallyOccupiedRooms,
+      totalRooms: totalRooms || 0,
+      freeRooms: freeRooms || 0,
+      occupiedRooms: occupiedRooms || 0,
+      partiallyOccupiedRooms: partiallyOccupiedRooms || 0,
       occupancyRate,
       totalAvailableBeds,
     };
