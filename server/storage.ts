@@ -112,7 +112,7 @@ export class DatabaseStorage implements IStorage {
     return {
       totalRooms,
       freeRooms,
-      occupiedRooms: occupiedRooms + partiallyOccupiedRooms,
+      occupiedRooms,
       partiallyOccupiedRooms,
       occupancyRate,
       totalAvailableBeds,
