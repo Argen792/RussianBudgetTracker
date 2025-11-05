@@ -2,10 +2,24 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
+/**
+ * @fileoverview This is the main entry point for the server.
+ * It sets up the express app, middleware, and routes.
+ * It also starts the server on port 5000.
+ */
+
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+/**
+ * Middleware to log API requests and responses.
+ * It logs the method, path, status code, and duration of each request to the API.
+ * It also logs the response body if it's a JSON response.
+ * @param {Request} req - The express request object.
+ * @param {Response} res - The express response object.
+ * @param {NextFunction} next - The next middleware function.
+ */
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
@@ -36,9 +50,22 @@ app.use((req, res, next) => {
   next();
 });
 
+/**
+ * The main async function that starts the server.
+ * It registers the routes, sets up error handling, and configures Vite for development.
+ * It also starts the server on port 5000.
+ */
 (async () => {
   const server = await registerRoutes(app);
 
+  /**
+   * Error handling middleware.
+   * It catches any errors that occur in the routes and sends a JSON response with the error message.
+   * @param {any} err - The error object.
+   * @param {Request} _req - The express request object.
+   * @param {Response} res - The express response object.
+   * @param {NextFunction} _next - The next middleware function.
+   */
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";

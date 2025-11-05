@@ -11,7 +11,17 @@ interface RoomCardProps {
   onCheckIn: (room: Room) => void;
 }
 
-export default function RoomCard({ room, onEdit, onDelete, onCheckIn }: RoomCardProps) {
+/**
+ * A card component that displays information about a room.
+ * @param {RoomCardProps} props The props for the component.
+ * @returns {JSX.Element} The room card component.
+ */
+export default function RoomCard({
+  room,
+  onEdit,
+  onDelete,
+  onCheckIn,
+}: RoomCardProps) {
   const getStatusInfo = () => {
     if (room.beds_taken === 0) {
       return { label: "Свободен", color: "bg-green-500" };

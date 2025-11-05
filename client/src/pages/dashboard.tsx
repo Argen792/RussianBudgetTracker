@@ -12,6 +12,11 @@ import CheckInModal from "@/components/check-in-modal";
 import { apiRequest } from "@/lib/queryClient";
 import type { Room, InsertRoom } from "@shared/schema";
 
+/**
+ * The main dashboard page for the application.
+ * It displays a list of rooms and allows the user to manage them.
+ * @returns {JSX.Element} The dashboard page.
+ */
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("rooms");
   const [isModalOpen, setIsModalOpen] = useState(false);

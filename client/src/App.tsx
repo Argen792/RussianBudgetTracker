@@ -13,6 +13,10 @@ import { Bed } from "lucide-react";
 import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
 
+/**
+ * A login form component that allows users to authenticate.
+ * @returns {JSX.Element} The login form.
+ */
 function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -87,6 +91,10 @@ function LoginForm() {
   );
 }
 
+/**
+ * The main router component that defines the application's routes.
+ * @returns {JSX.Element} The router.
+ */
 function Router() {
   return (
     <Switch>
@@ -96,6 +104,11 @@ function Router() {
   );
 }
 
+/**
+ * The main application component.
+ * It handles authentication and renders the appropriate component based on the user's authentication status.
+ * @returns {JSX.Element} The main application component.
+ */
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);

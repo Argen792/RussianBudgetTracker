@@ -8,6 +8,11 @@ import { nanoid } from "nanoid";
 
 const viteLogger = createLogger();
 
+/**
+ * Logs a message to the console with a timestamp and source.
+ * @param message The message to log.
+ * @param source The source of the message.
+ */
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
     hour: "numeric",
@@ -19,6 +24,11 @@ export function log(message: string, source = "express") {
   console.log(`${formattedTime} [${source}] ${message}`);
 }
 
+/**
+ * Sets up the vite server for development.
+ * @param app The express app.
+ * @param server The http server.
+ */
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
     middlewareMode: true,
@@ -67,6 +77,10 @@ export async function setupVite(app: Express, server: Server) {
   });
 }
 
+/**
+ * Serves the static files from the build directory.
+ * @param app The express app.
+ */
 export function serveStatic(app: Express) {
   const distPath = path.resolve(import.meta.dirname, "public");
 

@@ -6,9 +6,14 @@ interface HeaderProps {
   onTabChange: (tab: string) => void;
 }
 
+/**
+ * The header component for the application.
+ * @param {HeaderProps} props The props for the component.
+ * @returns {JSX.Element} The header component.
+ */
 export default function Header({ activeTab, onTabChange }: HeaderProps) {
   const user = authService.getUser();
-  
+
   const tabs = [
     { id: "rooms", label: "Номера" },
     { id: "bookings", label: "Бронирования" },

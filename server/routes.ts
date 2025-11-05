@@ -9,8 +9,23 @@ const loginSchema = z.object({
   password: z.string(),
 });
 
+/**
+ * Registers all the routes for the application.
+ * @param {Express} app - The express application.
+ * @returns {Promise<Server>} - The http server.
+ */
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
+
+  /**
+   * @route POST /api/auth/login
+   * @group Authentication - Operations about user authentication
+   * @param {string} username.body.required - The username.
+   * @param {string} password.body.required - The password.
+   * @returns {object} 200 - An object with the authentication token and user information.
+   * @returns {Error}  401 - Unauthorized.
+   * @returns {Error}  400 - Bad request.
+   */
   app.post("/api/auth/login", async (req, res) => {
     try {
       const { username, password } = loginSchema.parse(req.body);
@@ -28,10 +43,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  /**
+   * @route POST /api/auth/register
+   * @group Authentication - Operations about user authentication
+   * @param {string} username.body.required - The username.
+   * @param {string} password.body.required - The password.
+   * @returns {object} 200 - An object with the created user's information.
+   * @returns {Error}  400 - Bad request.
+   */
   app.post("/api/auth/register", async (req, res) => {
     try {
       const userData = loginSchema.parse(req.body);
-      
+
       const existingUser = await storage.getUserByUsername(userData.username);
       if (existingUser) {
         return res.status(400).json({ message: "Пользователь уже существует" });
@@ -45,6 +68,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Room routes
+  /**
+   * @route GET /api/rooms
+   * @group Rooms - Operations about rooms
+   * @returns {Array.<Room>} 200 - An array of rooms.
+   * @returns {Error}  500 - Internal server error.
+   */
   app.get("/api/rooms", async (req, res) => {
     try {
       const rooms = await storage.getAllRooms();
@@ -54,6 +83,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  /**
+   * @route GET /api/rooms/{id}
+   * @group Rooms - Operations about rooms
+   * @param {integer} id.path.required - The id of the room.
+   * @returns {Room.model} 200 - The room object.
+   * @returns {Error}  404 - Room not found.
+   * @returns {Error}  500 - Internal server error.
+   */
   app.get("/api/rooms/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
@@ -67,10 +104,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  /**
+   * @route POST /api/rooms
+   * @group Rooms - Operations about rooms
+   * @param {InsertRoom.model} room.body.required - The room object to create.
+   * @returns {Room.model} 200 - The created room object.
+   * @returns {Error}  400 - Bad request.
+   * @returns {Error}  500 - Internal server error.
+   */
   app.post("/api/rooms", async (req, res) => {
     try {
       const roomData = insertRoomSchema.parse(req.body);
-      
+
       const existingRoom = await storage.getRoomByNumberAndType(roomData.number, roomData.room_type);
       if (existingRoom) {
         return res.status(400).json({ message: "Номер с таким номером и типом уже существует" });
@@ -86,11 +131,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  /**
+   * @route PUT /api/rooms/{id}
+   * @group Rooms - Operations about rooms
+   * @param {integer} id.path.required - The id of the room.
+   * @param {UpdateRoom.model} room.body.required - The room object to update.
+   * @returns {Room.model} 200 - The updated room object.
+   * @returns {Error}  404 - Room not found.
+   * @returns {Error}  400 - Bad request.
+   * @returns {Error}  500 - Internal server error.
+   */
   app.put("/api/rooms/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const roomData = updateRoomSchema.parse(req.body);
-      
+
       const updatedRoom = await storage.updateRoom(id, roomData);
       if (!updatedRoom) {
         return res.status(404).json({ message: "Номер не найден" });
@@ -105,6 +160,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  /**
+   * @route DELETE /api/rooms/{id}
+   * @group Rooms - Operations about rooms
+   * @param {integer} id.path.required - The id of the room.
+   * @returns {object} 200 - An object with a success message.
+   * @returns {Error}  404 - Room not found.
+   * @returns {Error}  500 - Internal server error.
+   */
   app.delete("/api/rooms/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
@@ -118,6 +181,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  /**
+   * @route GET /api/stats
+   * @group Rooms - Operations about rooms
+   * @returns {object} 200 - An object with room statistics.
+   * @returns {Error}  500 - Internal server error.
+   */
   app.get("/api/stats", async (req, res) => {
     try {
       const stats = await storage.getRoomStats();

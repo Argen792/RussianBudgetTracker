@@ -1,5 +1,9 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 
+/**
+ * Throws an error if the response is not ok.
+ * @param res The response to check.
+ */
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
     const text = (await res.text()) || res.statusText;
@@ -7,6 +11,13 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
+/**
+ * Makes an API request.
+ * @param method The HTTP method to use.
+ * @param url The URL to make the request to.
+ * @param data The data to send with the request.
+ * @returns The response.
+ */
 export async function apiRequest(
   method: string,
   url: string,
@@ -24,6 +35,12 @@ export async function apiRequest(
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";
+/**
+ * A factory for creating query functions that handle unauthorized responses.
+ * @param options The options to use.
+ * @param options.on401 The behavior to use when an unauthorized response is received.
+ * @returns A query function.
+ */
 export const getQueryFn: <T>(options: {
   on401: UnauthorizedBehavior;
 }) => QueryFunction<T> =
@@ -41,6 +58,9 @@ export const getQueryFn: <T>(options: {
     return await res.json();
   };
 
+/**
+ * The react-query client.
+ */
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

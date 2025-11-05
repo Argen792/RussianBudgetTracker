@@ -7,7 +7,16 @@ interface SidebarProps {
   onCheckoutToday?: () => void;
 }
 
-export default function Sidebar({ onAddRoom, onFilterChange, onCheckoutToday }: SidebarProps) {
+/**
+ * The sidebar component for the application.
+ * @param {SidebarProps} props The props for the component.
+ * @returns {JSX.Element} The sidebar component.
+ */
+export default function Sidebar({
+  onAddRoom,
+  onFilterChange,
+  onCheckoutToday,
+}: SidebarProps) {
   const { data: stats } = useQuery({
     queryKey: ["/api/stats"],
   });

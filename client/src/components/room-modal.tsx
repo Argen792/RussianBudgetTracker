@@ -36,6 +36,11 @@ interface RoomModalProps {
   editingRoom?: Room | null;
 }
 
+/**
+ * A modal component for adding or editing a room.
+ * @param {RoomModalProps} props The props for the component.
+ * @returns {JSX.Element} The modal component.
+ */
 export default function RoomModal({
   isOpen,
   onClose,

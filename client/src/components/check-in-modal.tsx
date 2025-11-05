@@ -31,6 +31,11 @@ interface CheckInModalProps {
   room: Room | null;
 }
 
+/**
+ * A modal component for checking in a guest to a room.
+ * @param {CheckInModalProps} props The props for the component.
+ * @returns {JSX.Element | null} The modal component, or null if no room is selected.
+ */
 export default function CheckInModal({
   isOpen,
   onClose,
